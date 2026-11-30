@@ -235,7 +235,15 @@ const SETTINGS = {
     "orca": {
       "desc": "An articulated orca whose jointed body flexes like it's swimming, tail included. Pose it or just fidget with it.",
       "credit": "Design by Mattes on Printables.",
-      "price": 3
+      "price": 3,
+      "sources": [
+        {
+          "designer": "Mattes",
+          "title": "Articulated Orca",
+          "url": "https://www.printables.com/model/760041-articulated-orca",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "spider": {
       "desc": "An articulated jumping spider with articulated legs and head. A small hook near the back lets you turn it into a keychain or hang it up. A fun fidget, desk buddy, or gentle scare for friends who don't like spiders.",
