@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Form test</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:1rem;background:#f4f6f5;color:#17201d}
+button{font:inherit;padding:.7rem;border:0;border-radius:6px;background:#0e6f62;color:#fff;font-weight:600;width:100%;margin:.4rem 0;cursor:pointer}
+button:disabled{opacity:.6}pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #d8dedb;border-radius:8px;padding:.8rem}
+.note{background:#e6f0ed;padding:.8rem;border-radius:8px}
+</style></head><body>
+<h1>Form test</h1>
+<p class="note">This sends one test message to FormSubmit and shows exactly what FormSubmit says back. It isn't linked from your shop.</p>
+<p>Address your forms use (from <code>products.js</code>): <b id="who"></b></p>
+<p>This page is at: <b id="here"></b></p>
+<button id="t1" type="button">Test 1: send using the address your forms use</button>
+<button id="t2" type="button">Test 2: send using my plain email address</button>
+<pre id="out">Press a test button.</pre>
+<p>After a test: check your inbox and spam for a message from FormSubmit. If the reply above mentions activation, click the link in that email, then run the test again.</p>
+<script src="products.js"></script>
+<script>
+const out = document.querySelector("#out");
+const e = SHOP.email;
+document.querySelector("#who").textContent = e.includes("@")
+  ? "a plain email address (" + e.replace(/^(.).*?(@.*)$/, "$1***$2") + ")"
+  : "an alias starting " + e.slice(0, 4) + " and ending " + e.slice(-4) + " (" + e.length + " characters)";
+document.querySelector("#here").textContent = location.origin + location.pathname;
+async function test(addr, label, btn) {
+  btn.disabled = true; out.textContent = "Sending (" + label + ")...\n";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/" + addr, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ name: "Form test", email: SHOP.contactEmail, message: "Test message sent " + new Date().toISOString() + " (" + label + ")", _subject: "FormSubmit test: " + label, _captcha: "false", _template: "table" }) });
+    out.textContent += "HTTP " + r.status + "\n" + (await r.text());
+  } catch (err) { out.textContent += "Network error: " + err.message + "\n(This often means a browser extension, ad blocker, or network setting is blocking formsubmit.co. Try another device or a private window.)"; }
+  btn.disabled = false;
+}
+document.querySelector("#t1").onclick = ev => test(SHOP.email, "address used by the forms", ev.target);
+document.querySelector("#t2").onclick = ev => test(SHOP.contactEmail, "plain email address", ev.target);
+</script></body></html>
