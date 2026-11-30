@@ -13,6 +13,8 @@ button:disabled{opacity:.6}pre{white-space:pre-wrap;word-break:break-word;backgr
 <p>This page is at: <b id="here"></b></p>
 <button id="t1" type="button">Test 1: send using the address your forms use</button>
 <button id="t2" type="button">Test 2: send using my plain email address</button>
+<button id="t3" type="button">Test 3: send a realistic order, WITH the old bot-trap field</button>
+<button id="t4" type="button">Test 4: send the same realistic order, WITHOUT it</button>
 <pre id="out">Press a test button.</pre>
 <p>After a test: check your inbox and spam for a message from FormSubmit. If the reply above mentions activation, click the link in that email, then run the test again.</p>
 <script src="products.js"></script>
@@ -32,6 +34,15 @@ async function test(addr, label, btn) {
   } catch (err) { out.textContent += "Network error: " + err.message + "\n(This often means a browser extension, ad blocker, or network setting is blocking formsubmit.co. Try another device or a private window.)"; }
   btn.disabled = false;
 }
+const order = withTrap => JSON.stringify({ name: "Test Customer", email: "test@example.com", phone: "", fulfillment: "Meet up in person", meetup_spot: SHOP.meetupSpots[0] || "", preferred_times: "weekday evenings", notes: "", items: "1 x Simple Car (Red) - $6.00\n2 x Articulated Gecko (Colored, main color: pink) - $20.00", total: "$26.00", total_weight: "40 g (1.4 oz)", _subject: "TEST New order request from Test Customer (" + (withTrap ? "with trap" : "without trap") + ")", _template: "table", _captcha: "false", ...(withTrap ? { _honey: "" } : {}) });
+async function testOrder(withTrap, btn) {
+  btn.disabled = true; out.textContent = "Sending realistic order (" + (withTrap ? "with" : "without") + " the bot-trap field)...\n";
+  try { const r = await fetch("https://formsubmit.co/ajax/" + SHOP.email, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: order(withTrap) }); out.textContent += "HTTP " + r.status + "\n" + (await r.text()); }
+  catch (err) { out.textContent += "Network error: " + err.message; }
+  btn.disabled = false;
+}
+document.querySelector("#t3").onclick = ev => testOrder(true, ev.target);
+document.querySelector("#t4").onclick = ev => testOrder(false, ev.target);
 document.querySelector("#t1").onclick = ev => test(SHOP.email, "address used by the forms", ev.target);
 document.querySelector("#t2").onclick = ev => test(SHOP.contactEmail, "plain email address", ev.target);
 </script></body></html>

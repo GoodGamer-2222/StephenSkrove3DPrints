@@ -127,7 +127,6 @@ const views = {
       <p class="note">Shipping cost will be emailed to you. You can cancel if it's too much.</p></div>
       <div id="whenbox"><label class="f" for="when">Days and times that work for you</label><input id="when" name="preferred_times" required placeholder="e.g. weekday evenings after 5, Saturday morning"></div>
       <label class="f" for="notes">Anything else we should know? (optional)</label><textarea id="notes" name="notes" rows="3"></textarea>
-      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p><button class="btn">Send order request</button></p><p class="err" id="err" role="alert"></p>
     </form>`;
   },
@@ -154,7 +153,6 @@ const views = {
       <label class="f" for="cwhen">When do you need it? (optional)</label><input id="cwhen" name="needed_by" placeholder="e.g. by Dec 15, or no rush">
       <label class="f" for="cful">How would you like to get it?</label>
       <select id="cful" name="fulfillment"><option>Meet up in person</option><option>Local delivery (there will be a small additional fee)</option><option>Ship it to me</option></select>
-      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p><button class="btn">Send request</button></p><p class="err" id="cerr" role="alert"></p>
     </form>`,
 
