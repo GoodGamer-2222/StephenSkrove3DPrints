@@ -195,7 +195,16 @@ const SETTINGS = {
     "rex": {
       "desc": "A flat, 2D dinosaur with an articulated body, so it wiggles and flexes when you move it. A fun fidget or desk buddy.",
       "credit": "Original design by Kirbs on Thingiverse, remixed by AgentSCAD on Printables.",
-      "price": 2
+      "price": 2,
+      "sources": [
+        {
+          "designer": "AgentSCAD",
+          "title": "Flexi Rex",
+          "url": "https://www.printables.com/model/4035-flexi-rex",
+          "license": "CC0",
+          "remix": "Remix of original by Kirbs on Thingiverse"
+        }
+      ]
     },
     "slug": {
       "desc": "A friendly articulated slug with feelers and a segmented body that moves freely when you wiggle it. A quirky little fidget or desk buddy.",
