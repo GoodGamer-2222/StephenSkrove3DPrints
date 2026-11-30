@@ -1,6 +1,6 @@
 if (typeof SETTINGS !== "undefined" && Array.isArray(SETTINGS.added)) SETTINGS.added.forEach(a => { if (!PRODUCTS.some(p => p.id === a.id)) PRODUCTS.push({ soldOut: [], tags: "", note: "", images: [], defaultColor: "", icon: "", ...a }); });
 if (typeof PHOTOS !== "undefined") PRODUCTS.forEach(p => { const x = PHOTOS[p.id]; if (x) { if (x.images && x.images.length) p.images = x.images; if (x.defaultColor) p.defaultColor = x.defaultColor; } });
-if (typeof SETTINGS !== "undefined") PRODUCTS.forEach(p => { const x = (SETTINGS.products || {})[p.id]; if (x) { if (typeof x.price === "number") p.price = x.price; if (Array.isArray(x.soldOut)) p.soldOut = x.soldOut; if (typeof x.featured === "boolean") p.featured = x.featured; if (Array.isArray(x.parts)) p.parts = x.parts; if (typeof x.included === "string") p.included = x.included; ["name", "desc", "credit", "label"].forEach(k => { if (typeof x[k] === "string") p[k] = x[k]; }); } });
+if (typeof SETTINGS !== "undefined") PRODUCTS.forEach(p => { const x = (SETTINGS.products || {})[p.id]; if (x) { if (typeof x.price === "number") p.price = x.price; if (Array.isArray(x.soldOut)) p.soldOut = x.soldOut; if (typeof x.featured === "boolean") p.featured = x.featured; if (Array.isArray(x.parts)) p.parts = x.parts; if (Array.isArray(x.sources)) p.sources = x.sources; if (typeof x.included === "string") p.included = x.included; ["name", "desc", "credit", "label"].forEach(k => { if (typeof x[k] === "string") p[k] = x[k]; }); } });
 if (typeof SETTINGS !== "undefined") for (let i = PRODUCTS.length - 1; i >= 0; i--) if (((SETTINGS.products || {})[PRODUCTS[i].id] || {}).hidden) PRODUCTS.splice(i, 1);
 if (typeof SETTINGS !== "undefined") {
   const S = SETTINGS;
@@ -62,6 +62,12 @@ const specs = p => {
   const total = showW && parts.length > 1 ? parts.reduce((t, x) => t + (+x.grams || 0), 0) : 0;
   return `<div class="specs">${p.included ? `<p><b>Included:</b> ${esc(p.included)}</p>` : ""}${rows ? `<div style="overflow-x:auto"><table><tr><th>Part</th><th>Size</th>${showW ? "<th>Weight</th>" : ""}</tr>${rows}</table></div>` : ""}${total ? `<p><b>Total weight:</b> ${total} g (${g2oz(total)} oz)</p>` : ""}</div>`;
 };
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+const attrib = p => {
+  const src = (p.sources || []).filter(x => x && (x.designer || x.title));
+  if (!src.length) return p.credit ? " " + esc(p.credit) : "";
+  return " " + src.map(x => `Design: “${esc(x.title || "")}” by ${esc(x.designer || "")}${x.license ? ", " + esc(x.license) : ""}.${x.remix ? " " + esc(x.remix) + (/[.!?]$/.test(x.remix) ? "" : ".") : ""}${/^https?:\/\//.test(x.url || "") ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">Source: ${esc(host(x.url) || "link")}</a>` : ""}`).join(" ");
+};
 const views = {
   home: () => `
     <section class="hero sm">
@@ -90,7 +96,7 @@ const views = {
       <form onsubmit="add(event,'${p.id}')">
         ${p.label ? `<span class="tag" style="position:static;display:inline-block;margin-bottom:.4rem">${esc(p.label)}</span>` : ""}<h1 style="font-size:2.2rem">${esc(p.name)}</h1>
         <p class="price" style="font-size:1.4rem">${money(p.price)}</p>
-        <p>${esc(p.desc)}${p.credit ? " " + esc(p.credit) : ""}</p>${p.details ? `<p style="color:var(--mute)">${esc(p.details)}</p>` : ""}${CARE.items.some(i => i.id === p.id) ? `<p><a href="#/care/${p.id}">How to use it</a></p>` : ""}${specs(p)}
+        <p>${esc(p.desc)}${attrib(p)}</p>${p.details ? `<p style="color:var(--mute)">${esc(p.details)}</p>` : ""}${CARE.items.some(i => i.id === p.id) ? `<p><a href="#/care/${p.id}">How to use it</a></p>` : ""}${specs(p)}
         ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}${p.mystery ? `<p class="note">Mystery box: the items and colors are a surprise, so you can't choose them.</p>` : `<b>Color</b>
         <div class="sw">${swatches(p)}</div><small style="display:block;margin:-.5rem 0 1.2rem;color:var(--mute)">Colors vary slightly from spool to spool.</small><div id="chint" class="note" hidden>Colored means this one is hand-colored to look realistic.<label for="want" style="display:block;font-weight:600;margin:.6rem 0 .25rem">Want a main color? (optional)</label><input id="want" name="want" maxlength="40" placeholder="e.g. pink" autocomplete="off"><small style="display:block;margin-top:.3rem">We'll confirm if we can match it.</small></div>`}
         <b><label for="q">Quantity</label></b><br>

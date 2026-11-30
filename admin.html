@@ -19,7 +19,7 @@ button.t.on{background:#0e6f62;color:#fff}
 <div id="tokbox"><label for="tok">GitHub token</label><input id="tok" type="password" autocomplete="off">
 <button id="savetok" type="button">Save token on this device</button></div>
 <div id="app" hidden>
-<div class="tabs"><button class="t on" data-t="photos" type="button">Photos</button><button class="t" data-t="prices" type="button">Prices &amp; stock</button><button class="t" data-t="words" type="button">Wording</button><button class="t" data-t="shop" type="button">Shop &amp; pages</button><button class="t" data-t="sizes" type="button">Size &amp; weight</button><button class="t" data-t="manage" type="button">Add &amp; remove</button><button class="t" data-t="bar" type="button">Announcement</button></div>
+<div class="tabs"><button class="t on" data-t="photos" type="button">Photos</button><button class="t" data-t="prices" type="button">Prices &amp; stock</button><button class="t" data-t="words" type="button">Wording</button><button class="t" data-t="shop" type="button">Shop &amp; pages</button><button class="t" data-t="attr" type="button">Attribution</button><button class="t" data-t="sizes" type="button">Size &amp; weight</button><button class="t" data-t="manage" type="button">Add &amp; remove</button><button class="t" data-t="bar" type="button">Announcement</button></div>
 <section id="photos">
 <label for="prod">Product (each photo below can be changed)</label><select id="prod"></select>
 <label for="files">Photos (choose as many as you like; the first one for a product becomes its main photo if it has none)</label><input id="files" type="file" accept="image/*" multiple>
@@ -60,6 +60,15 @@ button.t.on{background:#0e6f62;color:#fff}
 <h2>Care page</h2>
 <label for="cprints">Looking after prints (one tip per line)</label><textarea id="cprints" rows="6"></textarea>
 <div id="citems"></div><button id="csave" type="button">Save care page</button>
+</section>
+<section id="attr" hidden>
+<h2>Designer attribution</h2>
+<p class="note">For each design, enter the designer's name or handle, the model's title, the link to the original page, and the license. Add a remix note only if you changed the model (scaling doesn't count). On the shop this replaces the short credit line, and a product can have more than one source.</p>
+<select id="atprod" aria-label="Product"></select>
+<p id="atcur"></p>
+<div id="atsrc"></div><button class="s" id="atadd" type="button">Add a source</button>
+<datalist id="lics"><option value="CC BY 4.0"><option value="CC BY-SA 4.0"><option value="CC BY-ND 4.0"><option value="CC0"><option value="Free to sell (per the designer)"><option value="Commercial license (purchased)"></datalist>
+<button id="atsave" type="button">Save attribution for this product</button>
 </section>
 <section id="sizes" hidden>
 <h2>Size, weight, and what's included</h2>
@@ -172,13 +181,15 @@ function drawStock() {
 }
 function drawGlobal() { $("#gcols").innerHTML = Object.keys(COLORS).map(c => chk(c, (settings.soldOutColors || []).includes(c))).join(""); }
 function drawBar() { const a = settings.announcement || {}; $("#aon").checked = !!a.on; $("#atext").value = a.text || ""; }
-function redraw() { fillSelects(); drawManage(); drawSizes(); drawPhotos(); drawPrices(); drawStock(); drawGlobal(); drawBar(); drawQueue(); drawWords(); drawShop(); }
+function redraw() { fillSelects(); drawManage(); drawSizes(); drawAttr(); drawPhotos(); drawPrices(); drawStock(); drawGlobal(); drawBar(); drawQueue(); drawWords(); drawShop(); }
 
 async function run(label, fn, btn) {
+  let failed = false;
   if (btn) btn.disabled = true;
   try { say(label + "..."); await fn(); say("Done. The shop updates in a minute or two (refresh it then)."); }
-  catch (e) { say("Something went wrong: " + e.message + "\n(Reloaded your saved settings from GitHub so this page matches the shop.)"); try { await load(); } catch (_) {} }
-  if (btn) btn.disabled = false; redraw();
+  catch (e) { failed = true; say("Something went wrong: " + e.message + "\n(Reloaded your saved settings from GitHub so this page matches the shop.)"); try { await load(); } catch (_) {} }
+  if (btn) btn.disabled = false;
+  if (failed) { fillSelects(); drawManage(); drawPhotos(); drawQueue(); } else redraw();  // after an error, keep whatever was typed
 }
 async function start() {
   $("#tokbox").hidden = true; $("#app").hidden = false; say("Connecting to GitHub...");
@@ -189,7 +200,7 @@ async function start() {
 }
 $("#savetok").onclick = () => { try { localStorage.setItem("ghtok", $("#tok").value.trim()); } catch (e) {} $("#tok").value = ""; start(); };
 $("#forget").onclick = () => { try { localStorage.removeItem("ghtok"); } catch (e) {} location.reload(); };
-$(".tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; ["photos", "prices", "words", "shop", "sizes", "manage", "bar"].forEach(id => { $("#" + id).hidden = id !== b.dataset.t; }); document.querySelectorAll(".t").forEach(x => x.classList.toggle("on", x === b)); };
+$(".tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; ["photos", "prices", "words", "shop", "attr", "sizes", "manage", "bar"].forEach(id => { $("#" + id).hidden = id !== b.dataset.t; }); document.querySelectorAll(".t").forEach(x => x.classList.toggle("on", x === b)); };
 
 // photos
 $("#prod").onchange = () => { drawPhotos(); queue.forEach(r => { if (!r.manual) r.id = $("#prod").value; }); drawQueue(); };
@@ -291,6 +302,36 @@ $("#csave").onclick = () => run("Saving care page", async () => {
   await saveSettings("Update care page");
 }, $("#csave"));
 
+// attribution
+let atdraft = [];
+function drawAt() {
+  const f = (i, k, v, label, ph, type) => `<label for="at-${k}-${i}">${label}</label><input id="at-${k}-${i}" ${type ? `type="${type}"` : ""} ${k === "license" ? 'list="lics"' : ""} data-i="${i}" data-k="${k}" value="${eh(v)}" placeholder="${ph}">`;
+  $("#atsrc").innerHTML = atdraft.map((r, i) => `<div style="border:1px solid #d8dedb;border-radius:8px;padding:.2rem .8rem .8rem;margin:.8rem 0;background:#fff"><b>Source ${i + 1}</b>${f(i, "designer", r.designer, "Designer name or handle", "e.g. SHR3D.eu")}${f(i, "title", r.title, "Model title", "e.g. Mini Car Tow Truck")}${f(i, "url", r.url, "Link to the original page", "https://www.printables.com/model/...", "url")}${f(i, "license", r.license, "License", "e.g. CC BY 4.0")}${f(i, "remix", r.remix, "Remix or modification note (optional)", "e.g. Remix of the original by Kirbs")}<button class="s" type="button" data-i="${i}" style="margin-top:.6rem">Remove this source</button></div>`).join("") || "<p>No sources yet.</p>";
+}
+function drawAttr() {
+  const p = base($("#atprod").value); if (!p) return;
+  atdraft = (ov(p.id).sources ?? p.sources ?? []).map(x => ({ designer: x.designer || "", title: x.title || "", url: x.url || "", license: x.license || "", remix: x.remix || "" }));
+  const cr = ov(p.id).credit ?? p.credit;
+  $("#atcur").textContent = atdraft.length ? "" : (cr ? "Current credit line (shown until you add a source): " + cr : "No credit line yet.");
+  drawAt();
+}
+$("#atprod").onchange = drawAttr;
+$("#atsrc").oninput = e => { const d = e.target.dataset; if (d && d.k) atdraft[+d.i][d.k] = e.target.value; };
+$("#atsrc").onclick = e => { const b = e.target.closest("button"); if (!b) return; atdraft.splice(+b.dataset.i, 1); drawAt(); };
+$("#atadd").onclick = () => { atdraft.push({ designer: "", title: "", url: "", license: "", remix: "" }); drawAt(); };
+$("#atsave").onclick = () => run("Saving attribution", async () => {
+  const p = base($("#atprod").value);
+  const list = atdraft.map((r, i) => {
+    const x = { designer: r.designer.trim(), title: r.title.trim(), url: r.url.trim(), license: r.license.trim(), remix: r.remix.trim() };
+    if (!x.designer || !x.title || !x.url || !x.license) throw new Error("Source " + (i + 1) + " needs a designer, a title, a link, and a license.");
+    if (!/^https?:\/\//.test(x.url)) throw new Error("The link for source " + (i + 1) + " should start with https://");
+    if (/\bNC\b|non-?commercial/i.test(x.license) && !confirm("Source " + (i + 1) + " has a non-commercial license, which usually doesn't allow selling prints. Save it anyway?")) throw new Error("Cancelled. Nothing was saved.");
+    if (!x.remix) delete x.remix;
+    return x;
+  });
+  setOv(p.id, "sources", list, p.sources || []); await saveSettings("Update attribution for " + p.id);
+}, $("#atsave"));
+
 // size, weight, included
 let zdraft = [];
 function drawZ() {
@@ -324,7 +365,7 @@ $("#zshowsave").onclick = () => run("Saving", async () => { if ($("#zshow").chec
 // adding, hiding, and deleting products
 function fillSelects() {
   const opts = list => list.map(p => `<option value="${p.id}">${eh(p.name)}</option>`).join("");
-  [["#prod", PRODUCTS], ["#sprod", PRODUCTS.filter(p => !p.mystery)], ["#dprod", PRODUCTS], ["#zprod", PRODUCTS]].forEach(([id, list]) => { const keep = $(id).value; $(id).innerHTML = opts(list); if (keep && list.some(p => p.id === keep)) $(id).value = keep; });
+  [["#prod", PRODUCTS], ["#sprod", PRODUCTS.filter(p => !p.mystery)], ["#dprod", PRODUCTS], ["#zprod", PRODUCTS], ["#atprod", PRODUCTS]].forEach(([id, list]) => { const keep = $(id).value; $(id).innerHTML = opts(list); if (keep && list.some(p => p.id === keep)) $(id).value = keep; });
   if (!$("#ncat").innerHTML) $("#ncat").innerHTML = Object.keys(CATS).map(k => `<option value="${k}">${CATS[k].label}</option>`).join("");
   if (!$("#ncols").innerHTML) $("#ncols").innerHTML = Object.keys(COLORS).map(c => `<label class="chk"><input type="checkbox" data-c="${c}" ${ncolSel.has(c) ? "checked" : ""}> ${c}</label>`).join("");
 }
