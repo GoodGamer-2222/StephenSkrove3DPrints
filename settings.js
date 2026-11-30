@@ -148,7 +148,15 @@ const SETTINGS = {
     "van": {
       "desc": "A hard, angular van with stylized, minimalist features and working wheels. Simple and fun to roll around.",
       "credit": "Design by SHR3D.eu on Printables.",
-      "price": 1
+      "price": 1,
+      "sources": [
+        {
+          "designer": "SHR3D.eu",
+          "title": "Small van - Malá dodávka",
+          "url": "https://www.printables.com/model/85917-small-van-mala-dodavka",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "car": {
       "desc": "A hard, angular SUV/car with stylized, minimalist features and working wheels. Simple and fun to roll around.",
