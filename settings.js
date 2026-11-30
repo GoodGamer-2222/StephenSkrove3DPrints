@@ -20,7 +20,15 @@ const SETTINGS = {
       "featured": false,
       "desc": "A 2D chicken with a swinging, multi-jointed body that flexes as you move it. A fun fidget or desk buddy.",
       "credit": "Design by Buchtomil on Printables.",
-      "price": 2
+      "price": 2,
+      "sources": [
+        {
+          "designer": "Buchtomil",
+          "title": "Flexi Chicken - Bslepička Koko",
+          "url": "https://www.printables.com/model/920610-flexi-chicken-bslepicka-koko",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "thumb-drum": {
       "desc": "A pocket-sized hand percussion tool that makes distinct hollow tones when you play it. Includes two attached spring-style thumb drumsticks. To play, hold the finger notches between your index and middle fingers and flick the drumstick lever with your thumbnail.",
