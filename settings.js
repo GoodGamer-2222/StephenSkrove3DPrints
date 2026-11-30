@@ -135,7 +135,15 @@ const SETTINGS = {
     "bobcat": {
       "desc": "A compact 4-wheeled skid-steer utility loader. The front loader arms move by hand and the wheels rotate freely, so it's ready to scoop and push.",
       "credit": "Design by SHR3D.eu on Printables.",
-      "price": 2
+      "price": 2,
+      "sources": [
+        {
+          "designer": "SHR3D.eu",
+          "title": "Little Bobcat - (printed in one piece without supports)",
+          "url": "https://www.printables.com/model/236978-little-bobcat-printed-in-one-piece-without-support",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "van": {
       "desc": "A hard, angular van with stylized, minimalist features and working wheels. Simple and fun to roll around.",
