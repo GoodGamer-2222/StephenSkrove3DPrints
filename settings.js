@@ -222,7 +222,15 @@ const SETTINGS = {
     "lizard": {
       "desc": "An articulated lizard whose body, legs, and tail all move, so you can pose it however you like or let it climb your monitor.",
       "credit": "Design by Kris Cyber on Printables.",
-      "price": 4
+      "price": 4,
+      "sources": [
+        {
+          "designer": "Kris Cyber",
+          "title": "(Real ones from a real author) Flexi Gecko — Articulated Lizard Toy",
+          "url": "https://www.printables.com/model/1537993-real-ones-from-a-real-author-flexi-gecko-articulat",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "orca": {
       "desc": "An articulated orca whose jointed body flexes like it's swimming, tail included. Pose it or just fidget with it.",
