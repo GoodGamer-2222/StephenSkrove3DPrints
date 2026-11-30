@@ -83,7 +83,15 @@ const SETTINGS = {
       "desc": "A long-haul liquid transporter: a cab pulling a cylindrical tank on a flatbed trailer. The trailer is detachable and comes with 4 spare wheels, and the model's wheels work.",
       "credit": "Design by SHR3D.eu on Printables.",
       "featured": true,
-      "price": 5
+      "price": 5,
+      "sources": [
+        {
+          "designer": "SHR3D.eu",
+          "title": "Mini truck with trailer - tanker (printed in one piece without supports)",
+          "url": "https://www.printables.com/model/255294-mini-truck-with-trailer-tanker-printed-in-one-piec?lang=cs",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "container-semi": {
       "desc": "A heavy freight cab connected to a detachable shipping container trailer. The container (a hollow rectangular crate) comes on and off the trailer easily, so you can fill it with your own mini cargo.",
