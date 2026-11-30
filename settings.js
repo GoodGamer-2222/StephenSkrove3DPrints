@@ -109,7 +109,15 @@ const SETTINGS = {
     "offroad-semi": {
       "desc": "An eight-wheeled off-road semi, designed to look like a Tatra 813, the Czechoslovak heavy off-road truck built from 1967 to 1982. The wheels work, so it rolls along.",
       "credit": "Design by SHR3D.eu on Printables.",
-      "price": 4
+      "price": 4,
+      "sources": [
+        {
+          "designer": "SHR3D.eu",
+          "title": "Small truck - Tatra 813 KOLOS (printed in one piece)",
+          "url": "https://www.printables.com/model/204992-small-truck-tatra-813-kolos-printed-in-one-piece",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "dump-truck": {
       "desc": "A 6-wheeled dump truck with a dump bucket that really dumps, plus working wheels. Haul a load and tip it out.",
