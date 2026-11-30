@@ -69,7 +69,15 @@ const SETTINGS = {
     "backhoe": {
       "desc": "A backhoe with a fully positionable rear digging arm and working wheels, ready for pretend digging on any job site.",
       "credit": "Design by SHR3D.eu on Printables.",
-      "price": 3
+      "price": 3,
+      "sources": [
+        {
+          "designer": "SHR3D.eu",
+          "title": "Small tractor - flexi excavator (printed in one piece without supports)",
+          "url": "https://www.printables.com/model/233416-small-tractor-flexi-excavator-printed-in-one-piece",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "tanker-semi": {
       "desc": "A long-haul liquid transporter: a cab pulling a cylindrical tank on a flatbed trailer. The trailer is detachable and comes with 4 spare wheels, and the model's wheels work.",
