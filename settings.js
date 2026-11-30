@@ -182,7 +182,15 @@ const SETTINGS = {
     "snake": {
       "desc": "An articulated snake with a long, jointed body that bends and wiggles when you move it. Pose it, coil it up, or just fidget with it.",
       "credit": "Design by TechnicaL on Printables.",
-      "price": 4
+      "price": 4,
+      "sources": [
+        {
+          "designer": "TechnicaL",
+          "title": "Articulated Snake",
+          "url": "https://www.printables.com/model/195000-articulated-snake",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "rex": {
       "desc": "A flat, 2D dinosaur with an articulated body, so it wiggles and flexes when you move it. A fun fidget or desk buddy.",
