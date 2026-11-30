@@ -256,7 +256,15 @@ const SETTINGS = {
     },
     "gecko": {
       "label": "NEW LOW PRICE",
-      "price": 3
+      "price": 3,
+      "sources": [
+        {
+          "designer": "Timmy",
+          "title": "Cute Gecko – Articulated Toy- free to sell",
+          "url": "https://www.printables.com/model/1423253-cute-gecko-articulated-toy-free-to-sell",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "mystery-cars-4": {
       "price": 10
