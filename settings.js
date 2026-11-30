@@ -43,7 +43,15 @@ const SETTINGS = {
     "tow-truck": {
       "desc": "A detailed flatbed tow truck with a functional ramp on the back for driving other model cars (like the included Skoda 120 car) onto the flatbed. Load one up and haul it away. The ramp folds and the wheels rotate. The included small car has working wheels and lots of detail.",
       "credit": "Design by SHR3D.eu on Printables.",
-      "price": 5
+      "price": 5,
+      "sources": [
+        {
+          "designer": "SHR3D.eu",
+          "title": "Mini car - Tow truck - printed in one piece without supports",
+          "url": "https://www.printables.com/model/385030-mini-car-tow-truck-printed-in-one-piece-without-su",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "cement-mixer": {
       "desc": "A construction site workhorse. The barrel rotates by hand, and the chassis has working wheels, so you can roll it around the job site.",
