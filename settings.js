@@ -334,7 +334,15 @@ const SETTINGS = {
     "wallet": {
       "desc": "A slim card carrier that fans out up to 5 cards, each in its own pivoting sleeve, so you can see them all and easily grab the right one. It opens and closes with a click.",
       "credit": "Design by LoboCNC on Printables.",
-      "price": 8
+      "price": 8,
+      "sources": [
+        {
+          "designer": "LoboCNC",
+          "title": "Fan-Out Card Wallet",
+          "url": "https://www.printables.com/model/244198-fan-out-card-wallet",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "fidget": {
       "desc": "A small joystick-style fidget to keep your hands busy. It can't actually be used for a video game.",
