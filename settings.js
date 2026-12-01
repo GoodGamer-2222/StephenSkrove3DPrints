@@ -394,7 +394,8 @@ const SETTINGS = {
           "designer": "Troy peterson",
           "title": "Benchy boat 3D",
           "url": "https://www.printables.com/model/1098763-benchy-boat-3d",
-          "license": "CC0"
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
         }
       ]
     },
