@@ -248,7 +248,15 @@ const SETTINGS = {
     "spider": {
       "desc": "An articulated jumping spider with articulated legs and head. A small hook near the back lets you turn it into a keychain or hang it up. A fun fidget, desk buddy, or gentle scare for friends who don't like spiders.",
       "credit": "Design by Daann_ii on Printables.",
-      "price": 3
+      "price": 3,
+      "sources": [
+        {
+          "designer": "Daann_ii",
+          "title": "Articulated Jumping Spider",
+          "url": "https://www.printables.com/model/899258-articulated-jumping-spider",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "flower-dragon": {
       "desc": "An articulated dragon whose body sections are shaped like lotus flowers or roses. It bends and wiggles when you move it, so you can pose it or just fidget with it.",
