@@ -321,7 +321,15 @@ const SETTINGS = {
     "cat": {
       "desc": "A cartoonish cat with a big head, sitting down. A cute little desk or shelf decoration.",
       "credit": "Design by CHICKEMM on Printables.",
-      "price": 2
+      "price": 2,
+      "sources": [
+        {
+          "designer": "CHICKEMM",
+          "title": "Cute Cat Statue (free to sell)",
+          "url": "https://www.printables.com/model/1380887-cute-cat-statue-free-to-sell",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "wallet": {
       "desc": "A slim card carrier that fans out up to 5 cards, each in its own pivoting sleeve, so you can see them all and easily grab the right one. It opens and closes with a click.",
