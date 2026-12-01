@@ -360,7 +360,15 @@ const SETTINGS = {
     "egg": {
       "desc": "A smooth, seamless oval print, ideal for custom painting projects or for showing poultry where to lay eggs.",
       "credit": "Design by Ts3D on Printables.",
-      "price": 2
+      "price": 2,
+      "sources": [
+        {
+          "designer": "Ts3D",
+          "title": "Easter Egg - fun for kids",
+          "url": "https://www.printables.com/model/792561-easter-egg-fun-for-kids",
+          "license": "CC BY-ND 4.0"
+        }
+      ]
     },
     "tank-sign": {
       "desc": "A sign for the outside of a fish tank that says \"Do not tap or knock on glass. It can stress or harm the animals.\" A friendly reminder for visitors.",
