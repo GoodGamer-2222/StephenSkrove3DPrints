@@ -274,7 +274,15 @@ const SETTINGS = {
     "capybara": {
       "desc": "An articulated baby capybara with a jointed body that bends and wiggles when you move it. A relaxed little desk buddy, small enough to be a pocket pet.",
       "credit": "Design by Fulcrum Studio on Printables.",
-      "price": 2
+      "price": 2,
+      "sources": [
+        {
+          "designer": "Fulcrum Studio",
+          "title": "Articulated Pocket Pets – Baby Capybara",
+          "url": "https://www.printables.com/model/1166421-articulated-pocket-pets-baby-capybara",
+          "license": "CC BY-ND 4.0"
+        }
+      ]
     },
     "thumb-piano": {
       "desc": "A fully playable (though not very musical) acoustic instrument shell fitted with plastic plucking tines. Pluck the tines to make notes.",
