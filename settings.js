@@ -385,7 +385,15 @@ const SETTINGS = {
     "benchy": {
       "desc": "The iconic 3D printing benchmark tugboat, a fun collector's novelty item. A classic for anyone who loves 3D printing.",
       "credit": "Model from Troy peterson on Printables.",
-      "price": 2
+      "price": 2,
+      "sources": [
+        {
+          "designer": "Troy peterson",
+          "title": "Benchy boat 3D",
+          "url": "https://www.printables.com/model/1098763-benchy-boat-3d",
+          "license": "CC0"
+        }
+      ]
     },
     "simple-excavator": {
       "label": "NEW",
