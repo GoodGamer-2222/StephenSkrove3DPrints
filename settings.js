@@ -315,7 +315,8 @@ const SETTINGS = {
           "designer": "Sarathy Srinath",
           "title": "Low Poly Wolf (Free to Sell)",
           "url": "https://www.printables.com/model/1701459-low-poly-wolf-free-to-sell",
-          "license": "CC0"
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
         }
       ]
     },
