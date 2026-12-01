@@ -261,7 +261,15 @@ const SETTINGS = {
     "flower-dragon": {
       "desc": "An articulated dragon whose body sections are shaped like lotus flowers or roses. It bends and wiggles when you move it, so you can pose it or just fidget with it.",
       "credit": "Design by Daann_ii on Printables.",
-      "price": 6
+      "price": 6,
+      "sources": [
+        {
+          "designer": "Daann_ii",
+          "title": "Articulated Lotus Dragon",
+          "url": "https://www.printables.com/model/907634-articulated-lotus-dragon",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "capybara": {
       "desc": "An articulated baby capybara with a jointed body that bends and wiggles when you move it. A relaxed little desk buddy, small enough to be a pocket pet.",
