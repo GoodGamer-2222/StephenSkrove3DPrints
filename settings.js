@@ -397,7 +397,15 @@ const SETTINGS = {
     },
     "simple-excavator": {
       "label": "NEW",
-      "price": 4
+      "price": 4,
+      "sources": [
+        {
+          "designer": "WhopperPrinting",
+          "title": "Trenchy - Print-In-Place Excavator",
+          "url": "https://www.printables.com/model/253208-trenchy-print-in-place-excavator",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "gecko": {
       "label": "NEW LOW PRICE",
