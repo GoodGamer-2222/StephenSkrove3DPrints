@@ -308,7 +308,15 @@ const SETTINGS = {
     "wolf": {
       "desc": "A modern, geometric tabletop statue with sharp, artistic polygon features. A good desk or shelf decoration. About 50 × 60 × 100 mm.",
       "credit": "Design by Sarathy Srinath on Printables.",
-      "price": 3
+      "price": 3,
+      "sources": [
+        {
+          "designer": "Sarathy Srinath",
+          "title": "Low Poly Wolf (Free to Sell)",
+          "url": "https://www.printables.com/model/1701459-low-poly-wolf-free-to-sell",
+          "license": "CC0"
+        }
+      ]
     },
     "cat": {
       "desc": "A cartoonish cat with a big head, sitting down. A cute little desk or shelf decoration.",
