@@ -33,7 +33,15 @@ const SETTINGS = {
     "thumb-drum": {
       "desc": "A pocket-sized hand percussion tool that makes distinct hollow tones when you play it. Includes two attached spring-style thumb drumsticks. To play, hold the finger notches between your index and middle fingers and flick the drumstick lever with your thumbnail.",
       "credit": "Design by LoboCNC on Printables.",
-      "price": 6
+      "price": 6,
+      "sources": [
+        {
+          "designer": "LoboCNC",
+          "title": "Thumb Drum",
+          "url": "https://www.printables.com/model/233091-thumb-drum",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "rocket-truck": {
       "desc": "A rugged truck with a moving, rotating rocket pod assembly. The wheels move too, so it rolls along. Great for pretend play or a desk display. Based on the RM-70 Vampire 4D rocket launcher.",
