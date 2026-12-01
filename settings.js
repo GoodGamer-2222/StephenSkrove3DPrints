@@ -210,6 +210,7 @@ const SETTINGS = {
           "title": "Flexi Rex",
           "url": "https://www.printables.com/model/4035-flexi-rex",
           "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "remix": "Remix of original by Kirbs on Thingiverse"
         }
       ]
