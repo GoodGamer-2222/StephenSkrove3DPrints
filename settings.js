@@ -347,7 +347,15 @@ const SETTINGS = {
     "fidget": {
       "desc": "A small joystick-style fidget to keep your hands busy. It can't actually be used for a video game.",
       "credit": "Design by Leah Konapelsky on Printables.",
-      "price": 1
+      "price": 1,
+      "sources": [
+        {
+          "designer": "Leah Konapelsky",
+          "title": "Joystick fidget toy free to sell",
+          "url": "https://www.printables.com/model/1188504-joystick-fidget-toy-free-to-sell",
+          "license": "CC BY 4.0"
+        }
+      ]
     },
     "egg": {
       "desc": "A smooth, seamless oval print, ideal for custom painting projects or for showing poultry where to lay eggs.",
