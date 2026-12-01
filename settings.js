@@ -372,7 +372,15 @@ const SETTINGS = {
     },
     "tank-sign": {
       "desc": "A sign for the outside of a fish tank that says \"Do not tap or knock on glass. It can stress or harm the animals.\" A friendly reminder for visitors.",
-      "credit": "Design by Daniel Oculus on Printables."
+      "credit": "Design by Daniel Oculus on Printables.",
+      "sources": [
+        {
+          "designer": "Daniel Oculus",
+          "title": "Fish Tank and Aquarium Warning Sign",
+          "url": "https://www.printables.com/model/753128-fish-tank-and-aquarium-warning-sign",
+          "license": "CC0"
+        }
+      ]
     },
     "benchy": {
       "desc": "The iconic 3D printing benchmark tugboat, a fun collector's novelty item. A classic for anyone who loves 3D printing.",
