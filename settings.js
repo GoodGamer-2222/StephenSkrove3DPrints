@@ -380,7 +380,8 @@ const SETTINGS = {
           "designer": "Daniel Oculus",
           "title": "Fish Tank and Aquarium Warning Sign",
           "url": "https://www.printables.com/model/753128-fish-tank-and-aquarium-warning-sign",
-          "license": "CC0"
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
         }
       ]
     },
