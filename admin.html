@@ -63,7 +63,7 @@ button.t.on{background:#0e6f62;color:#fff}
 </section>
 <section id="attr" hidden>
 <h2>Designer attribution</h2>
-<p class="note">For each design, enter the designer's name or handle, the model's title, the link to the original page, and the license. Add a remix note only if you changed the model (scaling doesn't count). On the shop this replaces the short credit line, and a product can have more than one source.</p>
+<p class="note">For each design, enter the designer's name or handle, the model's title, the link to the original page, and the license. Add a remix note only if you changed the model (scaling doesn't count). On the shop this appears as its own line under the description: the title links to the model, and the license links to the license text. This replaces the short credit line, and a product can have more than one source.</p>
 <select id="atprod" aria-label="Product"></select>
 <p id="atcur"></p>
 <div id="atsrc"></div><button class="s" id="atadd" type="button">Add a source</button>
@@ -304,13 +304,15 @@ $("#csave").onclick = () => run("Saving care page", async () => {
 
 // attribution
 let atdraft = [];
+// Printables links should go to the Details page, not Files, Comments, or Remixes, and without language or query parts
+const tidyUrl = u => u.replace(/^(https?:\/\/www\.printables\.com)\/[a-z]{2}(\/model\/)/i, "$1$2").replace(/^(https?:\/\/www\.printables\.com\/model\/[^\/?#]+).*$/i, "$1");
 function drawAt() {
   const f = (i, k, v, label, ph, type) => `<label for="at-${k}-${i}">${label}</label><input id="at-${k}-${i}" ${type ? `type="${type}"` : ""} ${k === "license" ? 'list="lics"' : ""} data-i="${i}" data-k="${k}" value="${eh(v)}" placeholder="${ph}">`;
-  $("#atsrc").innerHTML = atdraft.map((r, i) => `<div style="border:1px solid #d8dedb;border-radius:8px;padding:.2rem .8rem .8rem;margin:.8rem 0;background:#fff"><b>Source ${i + 1}</b>${f(i, "designer", r.designer, "Designer name or handle", "e.g. SHR3D.eu")}${f(i, "title", r.title, "Model title", "e.g. Mini Car Tow Truck")}${f(i, "url", r.url, "Link to the original page", "https://www.printables.com/model/...", "url")}${f(i, "license", r.license, "License", "e.g. CC BY 4.0")}${f(i, "remix", r.remix, "Remix or modification note (optional)", "e.g. Remix of the original by Kirbs")}<button class="s" type="button" data-i="${i}" style="margin-top:.6rem">Remove this source</button></div>`).join("") || "<p>No sources yet.</p>";
+  $("#atsrc").innerHTML = atdraft.map((r, i) => `<div style="border:1px solid #d8dedb;border-radius:8px;padding:.2rem .8rem .8rem;margin:.8rem 0;background:#fff"><b>Source ${i + 1}</b>${f(i, "designer", r.designer, "Designer name or handle", "e.g. SHR3D.eu")}${f(i, "title", r.title, "Model title", "e.g. Mini Car Tow Truck")}${f(i, "url", r.url, "Link to the original page", "https://www.printables.com/model/...", "url")}${f(i, "license", r.license, "License", "e.g. CC BY 4.0")}${f(i, "licenseUrl", r.licenseUrl, "License link (optional; added automatically for Creative Commons licenses with a version, like CC BY 4.0)", "https://creativecommons.org/licenses/by/4.0/", "url")}${f(i, "remix", r.remix, "Remix or modification note (optional)", "e.g. Remix of the original by Kirbs")}<button class="s" type="button" data-i="${i}" style="margin-top:.6rem">Remove this source</button></div>`).join("") || "<p>No sources yet.</p>";
 }
 function drawAttr() {
   const p = base($("#atprod").value); if (!p) return;
-  atdraft = (ov(p.id).sources ?? p.sources ?? []).map(x => ({ designer: x.designer || "", title: x.title || "", url: x.url || "", license: x.license || "", remix: x.remix || "" }));
+  atdraft = (ov(p.id).sources ?? p.sources ?? []).map(x => ({ designer: x.designer || "", title: x.title || "", url: x.url || "", license: x.license || "", licenseUrl: x.licenseUrl || "", remix: x.remix || "" }));
   const cr = ov(p.id).credit ?? p.credit;
   $("#atcur").textContent = atdraft.length ? "" : (cr ? "Current credit line (shown until you add a source): " + cr : "No credit line yet.");
   drawAt();
@@ -318,14 +320,16 @@ function drawAttr() {
 $("#atprod").onchange = drawAttr;
 $("#atsrc").oninput = e => { const d = e.target.dataset; if (d && d.k) atdraft[+d.i][d.k] = e.target.value; };
 $("#atsrc").onclick = e => { const b = e.target.closest("button"); if (!b) return; atdraft.splice(+b.dataset.i, 1); drawAt(); };
-$("#atadd").onclick = () => { atdraft.push({ designer: "", title: "", url: "", license: "", remix: "" }); drawAt(); };
+$("#atadd").onclick = () => { atdraft.push({ designer: "", title: "", url: "", license: "", licenseUrl: "", remix: "" }); drawAt(); };
 $("#atsave").onclick = () => run("Saving attribution", async () => {
   const p = base($("#atprod").value);
   const list = atdraft.map((r, i) => {
-    const x = { designer: r.designer.trim(), title: r.title.trim(), url: r.url.trim(), license: r.license.trim(), remix: r.remix.trim() };
+    const x = { designer: r.designer.trim(), title: r.title.trim(), url: tidyUrl(r.url.trim()), license: r.license.trim(), licenseUrl: (r.licenseUrl || "").trim(), remix: r.remix.trim() };
     if (!x.designer || !x.title || !x.url || !x.license) throw new Error("Source " + (i + 1) + " needs a designer, a title, a link, and a license.");
     if (!/^https?:\/\//.test(x.url)) throw new Error("The link for source " + (i + 1) + " should start with https://");
     if (/\bNC\b|non-?commercial/i.test(x.license) && !confirm("Source " + (i + 1) + " has a non-commercial license, which usually doesn't allow selling prints. Save it anyway?")) throw new Error("Cancelled. Nothing was saved.");
+    if (x.licenseUrl && !/^https?:\/\//.test(x.licenseUrl)) throw new Error("The license link for source " + (i + 1) + " should start with https://");
+    if (!x.licenseUrl) delete x.licenseUrl;
     if (!x.remix) delete x.remix;
     return x;
   });
