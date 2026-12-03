@@ -63,10 +63,12 @@ const specs = p => {
   return `<div class="specs">${p.included ? `<p><b>Included:</b> ${esc(p.included)}</p>` : ""}${rows ? `<div style="overflow-x:auto"><table><tr><th>Part</th><th>Size</th>${showW ? "<th>Weight</th>" : ""}</tr>${rows}</table></div>` : ""}${total ? `<p><b>Total weight:</b> ${total} g (${g2oz(total)} oz)</p>` : ""}</div>`;
 };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+const ccUrl = l => { l = String(l || "").trim(); if (/^CC0/i.test(l)) return "https://creativecommons.org/publicdomain/zero/1.0/"; const m = l.match(/^CC[ -]?BY((?:-(?:SA|ND|NC(?:-SA|-ND)?))?)\s*(\d\.\d)/i); return m ? `https://creativecommons.org/licenses/by${m[1].toLowerCase()}/${m[2]}/` : ""; };
 const attrib = p => {
   const src = (p.sources || []).filter(x => x && (x.designer || x.title));
-  if (!src.length) return p.credit ? " " + esc(p.credit) : "";
-  return " " + src.map(x => `Design: “${esc(x.title || "")}” by ${esc(x.designer || "")}${x.license ? ", " + esc(x.license) : ""}.${x.remix ? " " + esc(x.remix) + (/[.!?]$/.test(x.remix) ? "" : ".") : ""}${/^https?:\/\//.test(x.url || "") ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">Source: ${esc(host(x.url) || "link")}</a>` : ""}`).join(" ");
+  if (!src.length) return p.credit ? esc(p.credit) : "";
+  const a = (u, t) => /^https?:\/\//.test(u || "") ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t;
+  return src.map(x => `Design: ${a(x.url, `“${esc(x.title || "")}”`)} by ${esc(x.designer || "")}.${x.license ? " License: " + a(x.licenseUrl || ccUrl(x.license), esc(x.license)) + "." : ""}${x.remix ? " " + esc(x.remix) + (/[.!?]$/.test(x.remix) ? "" : ".") : ""}`).join("<br>");
 };
 const views = {
   home: () => `
@@ -96,7 +98,7 @@ const views = {
       <form onsubmit="add(event,'${p.id}')">
         ${p.label ? `<span class="tag" style="position:static;display:inline-block;margin-bottom:.4rem">${esc(p.label)}</span>` : ""}<h1 style="font-size:2.2rem">${esc(p.name)}</h1>
         <p class="price" style="font-size:1.4rem">${money(p.price)}</p>
-        <p>${esc(p.desc)}${attrib(p)}</p>${p.details ? `<p style="color:var(--mute)">${esc(p.details)}</p>` : ""}${CARE.items.some(i => i.id === p.id) ? `<p><a href="#/care/${p.id}">How to use it</a></p>` : ""}${specs(p)}
+        <p>${esc(p.desc)}</p>${attrib(p) ? `<p class="attr">${attrib(p)}</p>` : ""}${p.details ? `<p style="color:var(--mute)">${esc(p.details)}</p>` : ""}${CARE.items.some(i => i.id === p.id) ? `<p><a href="#/care/${p.id}">How to use it</a></p>` : ""}${specs(p)}
         ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}${p.mystery ? `<p class="note">Mystery box: the items and colors are a surprise, so you can't choose them.</p>` : `<b>Color</b>
         <div class="sw">${swatches(p)}</div><small style="display:block;margin:-.5rem 0 1.2rem;color:var(--mute)">Colors vary slightly from spool to spool.</small><div id="chint" class="note" hidden>Colored means this one is hand-colored to look realistic.<label for="want" style="display:block;font-weight:600;margin:.6rem 0 .25rem">Want a main color? (optional)</label><input id="want" name="want" maxlength="40" placeholder="e.g. pink" autocomplete="off"><small style="display:block;margin-top:.3rem">We'll confirm if we can match it.</small></div>`}
         <b><label for="q">Quantity</label></b><br>
@@ -210,7 +212,7 @@ const mailLink = (subject, d) => { const body = Object.entries(d).filter(([k]) =
 async function sendCustom(e) {
   e.preventDefault();
   const f = e.target, b = f.querySelector(".btn"), d = Object.fromEntries(new FormData(f));
-  d._subject = "Custom print request from " + d.name; d._template = "table"; d._captcha = "false";
+  d._subject = "Custom print request from " + d.name; d._template = "table"; d._captcha = "false"; d._honey = "";  // always sent empty, like the test that arrived (no form field, so autofill can't fill it)
   b.disabled = true; b.textContent = "Sending...";
   try {
     const r = await fetch("https://formsubmit.co/ajax/" + SHOP.email, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) });
@@ -231,7 +233,7 @@ async function send(e) {
   const kg = cart.filter(c => wt(c) > 0), tg = kg.reduce((t, c) => t + wt(c), 0);
   if (tg) d.total_weight = `${Math.round(tg)} g (${g2oz(tg)} oz)` + (kg.length < cart.length ? " (some items have no weight entered)" : "");
   d._subject = "New order request from " + d.name;
-  d._template = "table"; d._captcha = "false";
+  d._template = "table"; d._captcha = "false"; d._honey = "";  // always sent empty, like the test that arrived (no form field, so autofill can't fill it)
   b.disabled = true; b.textContent = "Sending...";
   try {
     const r = await fetch("https://formsubmit.co/ajax/" + SHOP.email, {
